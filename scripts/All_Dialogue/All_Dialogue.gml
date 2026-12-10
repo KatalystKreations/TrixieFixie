@@ -21,6 +21,7 @@ char_colors =
 	"Trixie": c_red,
 	"Villian": #F49AC2,
 	"Stranger": #FFFFFF,
+	"Emno": #3D6B99,
 	"Ivy": #F49AC2,
 }
 #endregion
@@ -55,6 +56,23 @@ Ivy1_Intro = [
 {
 	name: "Lyra",
 	msg: "Bet!"
+},
+{
+	change_dialogue_to: -1
+}
+
+]
+#endregion
+
+#region Emno 1 - Sleepy
+Emno1_Sleepy = [
+{
+	name: "Emno",
+	msg: "I'm tired."
+},
+{
+	name: "Lyra",
+	msg: "Then go to sleep."
 },
 {
 	change_dialogue_to: -1

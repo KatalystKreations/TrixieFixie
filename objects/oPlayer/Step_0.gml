@@ -17,8 +17,33 @@ curve_step()
 // Ground
 	with (oTempPlatform)
 	{
-	    // If the platform is not activated		
-			if (!active)
+	    // If the platform is not activated	
+			if (!active && bbox_top >= other.bbox_bottom-1)
+		    {
+				// Check if it's already in the collision list
+			        if (!array_contains(other.collision, id))
+			        {
+						// If not in the list, add it to the list
+			            array_push(other.collision, id);
+			        }
+		    }
+		// If the platform is active
+		    else
+		    {
+				// Remove self as collision
+			        var ind = array_get_index(other.collision, id);
+				
+			        if (ind != -1)
+			        {
+			            array_delete(other.collision, ind, 1);
+			        }
+		    }
+	}
+	if (instance_place(x, y+1, oWall_Semi)) && (downKeyPressed) {y+=1} // Fall down semi wall
+	with (oWall_Semi)
+	{
+	    // If the platform is not activated	
+			if (!other.downKey && bbox_top >= other.bbox_bottom-1)
 		    {
 				// Check if it's already in the collision list
 			        if (!array_contains(other.collision, id))
@@ -40,7 +65,7 @@ curve_step()
 		    }
 	}
 	grounded = place_meeting( x, y+1, collision);
-	ground = instance_place(x, y+1, collision[0])
+	ground = instance_place(x, y+1, collision)
 // Direction
 	moveDir = rightKey - leftKey;
 	xmoving = xspd != 0

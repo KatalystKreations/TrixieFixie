@@ -2,7 +2,7 @@ active = false;
 activeTime = aSECOND*2
 
 start_counting = false;
-time_before_active = aSECOND/4
+time_before_active = aSECOND/2
 timer_before_active = time_before_active
 
 spr_base 	 = sTempPlatform

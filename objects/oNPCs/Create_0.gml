@@ -15,7 +15,7 @@ interact = ord("E")
 	xmoving = false;
 	acceleration = .2	//the lower the slower
 	deceleration = .3 	//the lower the slower
-	face = 1;
+	face = image_xscale;
 
 //Sprites
 	spr_idle = _spr_idle;

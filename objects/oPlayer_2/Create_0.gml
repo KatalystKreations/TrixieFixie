@@ -295,6 +295,28 @@ stateFree = function()
 
 #endregion
 	
+	#region Jump Pads
+	var _spring = instance_place(x, y + 1, oJumpPad);
+	if (_spring == noone) _spring = instance_place(x + sign(xspd), y, oJumpPad);
+	
+	if (_spring != noone && _spring.cooldown <= 0) {
+		// 1. Calculate total incoming speed (magnitude of the velocity vector)
+		var _incoming_spd = point_distance(0, 0, xspd, yspd);
+		
+		// 2. Apply multiplier and enforce min/max limits
+		var _final_spd = clamp(_incoming_spd * _spring.momentum_mult, _spring.min_launch_spd, _spring.max_launch_spd);
+		
+		// 3. Convert speed + angle into new xspd and yspd
+		xspd = lengthdir_x(_final_spd, _spring.launch_angle);
+		yspd = lengthdir_y(_final_spd, _spring.launch_angle);
+		
+		// 4. Trigger cooldown and switch player state
+		_spring.cooldown = 10;
+		state_to(stateLaunch);
+	}
+	
+#endregion
+	
 	#region Movement
 		#region Add Movement to variables
 			// Handle Gravity	
@@ -523,6 +545,47 @@ stateOnWall = function()
 	#endregion
 	return "WallSlide";
 }
+
+
+//State Launch
+stateLaunch = function(){
+	// Inside your PlayerState.SPRING 
+	
+	// Allow subtle mid-air steering without erasing launch speed
+	var _air_accel = 0.25;
+	xspd += moveDir * _air_accel;
+	
+	// Apply normal gravity
+	//yspd += grav;
+	
+	// Exit the spring state once the player starts falling or touches the ground
+	if (yspd >= 0 || place_meeting(x, y + 1, collision)) {
+	    state_to(stateFree);
+	}
+	
+	#region Movement
+		#region Add Movement to variables
+			// Handle Gravity	
+				getGrav(grav, maxGravSpd);
+			// Handle Collisions
+				getCollisions(1, 1, 1, 
+					function(){
+						slideTimer = 0;
+						slideBoostTimer = 0
+					},
+					-1,
+					function (){
+						can_dash = true;
+					}
+				);
+		#endregion
+		#region  Apply to Position
+			x += xspd;
+			y += yspd;
+		#endregion
+	#endregion
+}
+
 
 // State Dead
 stateDead = function(){

@@ -8,9 +8,10 @@
       ],},
   ],
   "macroPageTiles":{
-    "SerialiseHeight":0,
-    "SerialiseWidth":0,
-    "TileSerialiseData":[],
+    "SerialiseHeight":5,
+    "SerialiseWidth":5,
+    "TileCompressedData":[-6,0,19,1342177351,1879048263,1342177351,0,0,70,1879048262,70,71,0,1073741894,805306438,1073741894,536870983,0,69,268435525,69,71,],
+    "TileDataFormat":1,
   },
   "name":"tsFactory1",
   "out_columns":8,

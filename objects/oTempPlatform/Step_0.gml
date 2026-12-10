@@ -22,7 +22,11 @@ else {
 
 // State Conditions
 // If stepped on start timer
-if (place_meeting(x,y-1,oPlayer_par)) {
+var player = collision_line(bbox_left, bbox_top-1, bbox_right, bbox_top-1, oPlayer_par, false, true)
+if (instance_exists(oPlayer_par))
+&& (player)
+&& (player.yspd == 0) 
+{
 	start_counting = true;
 }
 // Tick Timer
