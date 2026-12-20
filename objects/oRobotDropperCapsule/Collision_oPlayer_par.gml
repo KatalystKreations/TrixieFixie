@@ -3,12 +3,20 @@ if !active exit;
 if friendly exit;
 	
 with (other) {
-	if (ds_list_find_index(other.hit_list, id) == -1) {
-    // Not hit yet — deal damage
-	deal_damage(self, other.damage)
-    ds_list_add(other.hit_list, id);
+	var _already_hit = false;
+	for (var i = 0; i < array_length(other.hit_entities); i++) {
+		if (other.hit_entities[i] == id) {
+			_already_hit = true;
+			break;
+		}
+	}
+
+	if (!_already_hit) {
+		// Not hit yet — deal damage
+		deal_damage(self, other.damage)
+		array_push(other.hit_entities, id);
 		attacker = other.owner
-}
+	}
 }
 //Destroy after hit
 if (destroy_on_hit){

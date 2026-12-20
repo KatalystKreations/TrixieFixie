@@ -74,7 +74,7 @@ function apply_knockback(attacker, target, force, bouce_up = true) {
  * @param {real} [xSize]=1)  xScale
  * @param {real} [ySize]=1)  yScale
  * @param {real} [_knockback]=0)  How much knockback.
- * @param {real} [_knockup]=true)  If to knock up.
+ * @param {bool} [_knockup]=true)  If to knock up.
  * @param {any*} [_owner]=id)  self
  * @returns  Description
  */

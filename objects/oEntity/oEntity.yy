@@ -3,6 +3,7 @@
   "%Name":"oEntity",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"oHitbox","path":"objects/oHitbox/oHitbox.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oEntity",
@@ -12,8 +13,8 @@
     "path":"folders/Objects/ENTITES.yy",
   },
   "parentObjectId":{
-    "name":"oHoldable",
-    "path":"objects/oHoldable/oHoldable.yy",
+    "name":"o_Scrappable_Object",
+    "path":"objects/o_Scrappable_Object/o_Scrappable_Object.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

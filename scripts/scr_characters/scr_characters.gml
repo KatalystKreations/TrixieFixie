@@ -298,6 +298,8 @@ function decelerate(_decel = variable_instance_exists(id, "deceleration") ? dece
 	// Slow
 	if (abs(xspd) > 0) { xspd -= (sign(xspd) * _decel);}
 	//Come to a complete stop when super slow
-	if (!moveDir && abs(xspd) < acceleration)  {  xspd = 0; return true;}
+	if (moveDir==0 && abs(xspd) < acceleration)  {  xspd = 0; return true;}
 	return false
 }
+
+

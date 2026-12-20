@@ -26,7 +26,10 @@
 		&& !instance_exists(oFade)
 	)
 	{
+		// RESET NEEDED VARIABLES //
+		reset_variables_and_timers()
 		state = stateDead;
+		
 		// Check if player 2 is dead too
 		if ((exists(oPlayer_2))) {
 			if (oPlayer_2.hp <= 0) {

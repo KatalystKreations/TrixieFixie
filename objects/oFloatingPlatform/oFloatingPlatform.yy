@@ -11,8 +11,8 @@
   "name":"oFloatingPlatform",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Objects/ENTITES/Enemies.yy",
+    "name":"Pretty",
+    "path":"folders/Objects/Collisions/Pretty.yy",
   },
   "parentObjectId":{
     "name":"oWall",

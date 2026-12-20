@@ -15,7 +15,9 @@
   ],
   "managed":true,
   "name":"oRobotSlug",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_Scrappable_Object","path":"objects/o_Scrappable_Object/o_Scrappable_Object.yy",},"propertyId":{"name":"scraps_amount","path":"objects/o_Scrappable_Object/o_Scrappable_Object.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"4",},
+  ],
   "parent":{
     "name":"Enemies",
     "path":"folders/Objects/ENTITES/Enemies.yy",

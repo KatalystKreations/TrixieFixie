@@ -1,0 +1,1 @@
+	onDeath_func()

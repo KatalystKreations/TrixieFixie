@@ -44,6 +44,7 @@ curve_create()
 		dustDistance = 0;
 	// Swinging
 		pivot_point = noone;
+	
 	//Jumping
 		regGrav = .35;
 		jumpGrav = .40;
@@ -61,6 +62,15 @@ curve_create()
 		//jump buffering
 			jumpBufferTimer = 0;
 			jumpBufferTime = 5;
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	//Zipline
 		zip_tilt = -5;            // Angle in degrees above horizontal (0 = flat, 45 = steep)
 		zip_max_dist = 20*aBLOCK;       // Max range in pixels
@@ -76,7 +86,7 @@ curve_create()
 
 // Collsions
 	col_tiles = layer_tilemap_get_id("MainTiles");
-	collision = [oWall, col_tiles];
+	collision = [oWall, col_tiles, o_machine_chassis];
 	//wall jumping / wall sliding
 		on_wall = false;
 		wall_x_jump_spd = 7;
@@ -143,8 +153,27 @@ curve_create()
 //spawnpoint
 	global.spawn_x = x;
 	global.spawn_y = y;
-
-
+// Reset Some Variables //
+function reset_variables_and_timers() {
+	//Sliding
+		is_sliding = false;
+		slideTimer = 0;
+		slideBoostTimer = 0
+	// Crouching || Crawling
+		crouching = false;
+		crawling = false;
+	// On Wall 	
+		wall_jump_delay = 0
+		if (slidesnd != undefined) { audio_stop_sound(slidesnd)} //Stop Slide sound
+	// Dashing	
+		dashTimer = 0
+		dashCooldown = dashCooldownMax;
+		can_dash = true;
+	// Swinging
+		if (!exists(pivot_point)) {
+		pivot_point = noone;
+		}
+}
 
 
 
@@ -159,7 +188,7 @@ curve_create()
 
 //State Cutscene
 stateCutscene = function(){
-	if (!exists(oCutscene)) {
+	if (!exists(oCutscene) && !exists(o_machine_builder)) {
 		state_to(stateFree)
 	}
 	cutSpd()
@@ -168,7 +197,11 @@ stateCutscene = function(){
 //State Free
 stateFree = function()
 {
-	
+	// Spawn chassis
+	if (keyboard_check_pressed(ord("F"))) {
+		instance_create_layer(x + face * 64, y-32, "Instances", o_machine_builder).face = face
+		state_to(stateCutscene)
+	}
 	#region //X Movement 
 		//timers
 			dashCooldown = max(0, dashCooldown-1)
@@ -178,11 +211,15 @@ stateFree = function()
 		if (slideBoostTimer && !slideBoosted) {slideBoosted = true; xspd *= 1.4}
 			
 		// Slide -Fixme
-		if (downKeyPressed && grounded && abs(xspd)>moveSpd[0]-1 && !is_sliding) 
-			{
-				slideTimer = slideTime
-				state = stateSlide;
-			}
+		if (downKeyPressed 
+			&& grounded 
+			&& !is_sliding
+			&& abs(xspd)>moveSpd[0]-1 // more than base speed
+		) 
+		{
+			slideTimer = slideTime
+			state = stateSlide;
+		}
 		// Dash
 		if ((keyboard_check_pressed(vk_space) || yBtnPressed) && can_dash) {
 			if (dashCooldown <= 0) {
@@ -193,37 +230,33 @@ stateFree = function()
 			}
 		}
 		// Run
-		if (wall_jump_delay == 0 && !is_sliding && !slideBoostTimer && !oGame.alarm[0])
+		if (wall_jump_delay == 0 
+			&& !is_sliding 
+			&& !slideBoostTimer 
+			&& !oGame.alarm[0] // Death Fade
+		) 
 		{
-			//Get X speed
-			    //switch sprint speed
-					runType = runKey;
-			
-	
+			// Switch sprint speed
+				runType = runKey;
 			// Slide boosting
-			if (slideBoostTimer > 0)
-			{
-			runType = 3
-			}
-			
-			
+				if (slideBoostTimer > 0){ runType = 3 }
 			// Crouch
-			if (downKey && grounded && abs(xspd) < moveSpd[0]-2 ){
-				xspd = 0; 
-				yspd = 0;
-				state = stateCrouch;
-			}
-				
-				//Acceleration
-					if (moveDir != 0) {xspd += moveDir*(acceleration*3)}
-				//Deceleration
-					if (abs(xspd) > 0 && moveDir == 0) {xspd -= (sign(xspd)*deceleration)}
-				//come to a complete stop when super slow
-					if (!moveDir && abs(xspd) < deceleration) {xspd = 0}
-				//Run Cap
-					//if (abs(xspd) > moveSpd[runType]) {xspd -= sign(xspd)*.95}
-					var targetSpd = clamp(xspd, -moveSpd[runType], moveSpd[runType]);
-					xspd = lerp(xspd, targetSpd, 0.2); // 0.1 is the easing factor
+				if (downKey 
+				&& grounded 
+				&& (abs(xspd) < moveSpd[0]-2) // less than base speed
+				) 
+				{
+					xspd = 0; 
+					yspd = 0;
+					state = stateCrouch;
+				}
+			//Acceleration
+				if (moveDir != 0) {xspd += moveDir*(acceleration*3)}
+			//Deceleration
+				decelerate()
+			//Run Cap
+				var targetSpd = clamp(xspd, -moveSpd[runType], moveSpd[runType]);
+				xspd = lerp(xspd, targetSpd, 0.2); // 0.2 is the easing factor
 		}
 		
 	
@@ -448,7 +481,7 @@ return "Slide";
 //State Crouch
 stateCrouch = function()
 {
-	 crouching = true
+	crouching = true
 	if (moveDir != 0) { state = stateCrawl } 	//crawling state
 	if (!downKey || !grounded || abs(xspd) > moveSpd[0]-2 && head_clear)
 	{
@@ -611,6 +644,7 @@ stateDash = function()
 		dashTimer = 0
 		dashCooldown = dashCooldownMax;
 		state = stateFree;
+		if onGround particle(psJumpDust)
 		slideBoostTimer = slideBoostTime; 
 	}
 	
@@ -689,8 +723,6 @@ stateLaunch = function(){
 	var _air_accel = 0.25;
 	xspd += moveDir * _air_accel;
 	
-	// Apply normal gravity
-	//yspd += grav;
 	
 	// Exit the spring state once the player starts falling or touches the ground
 	if (yspd >= 0 || place_meeting(x, y + 1, collision)) {

@@ -2,9 +2,7 @@
 if (lifetime > 0) {
 	lifetime--;
 }else {
-	if image_alpha == 1
-	onDeath_func()
-	fadetoDeath(.2);
+	if (has_lifetime) fadetoDeath(.2);
 	
 }
 
@@ -49,6 +47,7 @@ if (turn_along_arc) {
 /*Break on hit
 * 
 */
+if friendly exit;
 var _near_inst = instance_nearest(x,y,oEntity)
 if (default_collision && active && instance_exists(_near_inst) && owner != _near_inst.id && distance_to_object(_near_inst) <= 1) {
 	var _already_hit = false;

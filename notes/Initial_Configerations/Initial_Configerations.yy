@@ -1,5 +1,5 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"Initial_Configerations",
   "name":"Initial_Configerations",
   "parent":{

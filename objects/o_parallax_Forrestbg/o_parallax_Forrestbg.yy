@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Misc.",
-    "path":"folders/Objects/Misc..yy",
+    "path":"folders/Objects/Initialize/Misc..yy",
   },
   "parentObjectId":null,
   "persistent":false,

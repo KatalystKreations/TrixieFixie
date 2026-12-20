@@ -11,8 +11,8 @@
   "name":"oFloatingPlatform_sml",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Objects/ENTITES/Enemies.yy",
+    "name":"Pretty",
+    "path":"folders/Objects/Collisions/Pretty.yy",
   },
   "parentObjectId":{
     "name":"oWall",
@@ -40,6 +40,8 @@
         "RIGHT",
         "LEFT",
       ],"multiselect":false,"name":"face","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"RIGHT","varType":6,},
+    {"$GMObjectProperty":"v2","%Name":"sink_distance","filters":[],"listItems":[],"multiselect":false,"name":"sink_distance","rangeEnabled":true,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.5","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"sink_speed","filters":[],"listItems":[],"multiselect":false,"name":"sink_speed","rangeEnabled":true,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.5","varType":0,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

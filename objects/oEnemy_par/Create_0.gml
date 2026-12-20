@@ -1,3 +1,5 @@
+event_inherited()
+
 // Main
 	moveDir 	= 0;
 	moveSpd 	= 5;

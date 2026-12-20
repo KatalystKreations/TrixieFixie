@@ -1,6 +1,7 @@
-life--;
-if (life <= 0) {
-    instance_destroy();
+
+if (!instance_exists(owner)) {
+	instance_destroy();
+	exit;
 }
 
 if (object_is_ancestor(owner.object_index, oPlayer_par)) {
@@ -13,4 +14,9 @@ if (object_is_ancestor(owner.object_index, oPlayer_par)) {
 		}
 		instance_destroy()
 	}
+}
+
+life--;
+if (life <= 0) {
+    instance_destroy();
 }

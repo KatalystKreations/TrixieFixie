@@ -21,7 +21,7 @@ function sprAsset(_sprAction, _sprBaseName = variable_global_exists("playerName"
 * @returns {real} 
 */
 function sprMidX(_spr = variable_instance_exists(id, "spr_idle") ? spr_idle : sprite_index){
-	return _spr != 0 ? (x + sprite_get_width(_spr)/2) : x + sprite_width/2
+	return _spr != 0 ? (bbox_left+ sprite_get_width(_spr)/2) : bbox_left + sprite_width/2
 }
 
 /**
@@ -32,7 +32,7 @@ function sprMidX(_spr = variable_instance_exists(id, "spr_idle") ? spr_idle : sp
 * @returns {real} 
 */
 function sprMidY(_spr = variable_instance_exists(id, "spr_idle") ? spr_idle : sprite_index){
-	return _spr != 0 ? (y + sprite_get_height(_spr)/2) : y + sprite_height/2
+	return _spr != 0 ? (bbox_top + sprite_get_height(_spr)/2) : bbox_top + sprite_height/2
 }
 
 function num_plus(_waitFrames = 0){

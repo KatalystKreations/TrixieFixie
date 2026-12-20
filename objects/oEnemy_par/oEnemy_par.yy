@@ -8,10 +8,13 @@
     {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"oSwordSlash1","path":"objects/oSwordSlash1/oSwordSlash1.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":40,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"oHitbox","path":"objects/oHitbox/oHitbox.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":1,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oEnemy_par",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_Scrappable_Object","path":"objects/o_Scrappable_Object/o_Scrappable_Object.yy",},"propertyId":{"name":"scraps_amount","path":"objects/o_Scrappable_Object/o_Scrappable_Object.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"0",},
+  ],
   "parent":{
     "name":"Enemies",
     "path":"folders/Objects/ENTITES/Enemies.yy",

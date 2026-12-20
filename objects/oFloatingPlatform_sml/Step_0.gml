@@ -1,7 +1,18 @@
 // 1. Check if the player is landing on top of the platform
 var _player_on_top = instance_place(x, y - 1, oPlayer);
 
-if (_player_on_top != noone) {
+// If stepped on start timer
+var player = collision_line(bbox_left, bbox_top-1, bbox_right, bbox_top-1, oPlayer_par, false, true)
+if (instance_exists(oPlayer_par))
+&& (player)
+&& (player.yspd >= 0) 
+{
+	_player_on_top = true;
+}
+else _player_on_top = false;
+	
+
+if (_player_on_top ) {
     // Player is standing on it, sink down
     target_y = ystart_pos + sink_distance;
     
@@ -11,7 +22,7 @@ if (_player_on_top != noone) {
     
     // Move the player down by the same amount so they don't fall through
     var _y_difference = y - _old_y;
-    _player_on_top.y += _y_difference;
+    player.y += _y_difference;
 } else {
     // Player is gone, return to original position
     target_y = ystart_pos;
@@ -40,8 +51,8 @@ if (canMove) {
 	
 	if !is_resting {
 		xspd = face * moveSpd;
-		if (_player_on_top != noone) {
-			_player_on_top.x += xspd
+		if (_player_on_top ) {
+			player.x += xspd
 		}
 		//Apply
 		x += xspd;

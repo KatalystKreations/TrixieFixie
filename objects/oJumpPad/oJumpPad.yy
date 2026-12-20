@@ -12,7 +12,10 @@
     "name":"Pretty",
     "path":"folders/Objects/Collisions/Pretty.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"o_Scrappable_Object",
+    "path":"objects/o_Scrappable_Object/o_Scrappable_Object.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
