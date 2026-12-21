@@ -1,3 +1,4 @@
+global.player_scraps = global.player_scraps_at_room_start;
 room_restart()
 set_gamestate(GAMESTATE.PLAYING)
 

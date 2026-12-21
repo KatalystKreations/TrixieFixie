@@ -3,6 +3,7 @@
 global.spawn_x = 0;
 global.spawn_y = 0;
 global.player_scraps = 0
+global.player_scraps_at_room_start  = 0
 
 //Storm
 global.storm_x = 0;

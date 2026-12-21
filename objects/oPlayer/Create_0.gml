@@ -193,6 +193,12 @@ stateCutscene = function(){
 	}
 	cutSpd()
 }
+//State Machine Building
+stateBuilding = function(){
+	if (!exists(o_machine_builder)) {
+		state_to(stateFree)
+	}
+}
 
 //State Free
 stateFree = function()
@@ -201,38 +207,32 @@ stateFree = function()
 	slideTimer = 0;
 
 	#region // Spawn chassis
-	var _cost_of_chassis 	= 5;
 	var _btn_to_pressed 	= ord("F");
 	var _btn_pressed 		= keyboard_check_pressed(_btn_to_pressed);
-	var _has_enough_scrap 	= global.player_scraps >= _cost_of_chassis;
-	var _can_spawn_machine 	=  _btn_pressed && _has_enough_scrap;
-	if ( _can_spawn_machine ) {
-		
-		state_to(stateCutscene)
-		
+	if (_btn_pressed) {
 		var _build_x = x + face * 64;
 		var _build_y = y - 32;
-		
+
 		// Check if a chassis is already in the way
 		var _existing = instance_place(_build_x, _build_y, o_machine_chassis);
-		
-		if (instance_exists(_existing)) {
-		    // EDIT MODE: Spawn the builder directly on top of the existing chassis
-		    var _builder = instance_create_layer(_existing.x, _existing.y, "Instances", o_machine_builder);
-		    _builder.target_chassis = _existing;
-		    
-		    // Copy the existing machine's parts into the builder (array_copy prevents shared reference bugs)
-		    array_copy(_builder.slots, 0, _existing.slots, 0, 4);
-		    
-		    // Clear out the live parts & pause the chassis while editing
-		    with (_existing) event_user(1);
+
+		var _editing_machine = instance_exists(_existing);
+		state_to(stateBuilding);
+
+		if (_editing_machine) {
+			// EDIT MODE: Spawn the builder directly on top of the existing chassis
+			var _builder = instance_create_layer(_existing.x, _existing.y, "Instances", o_machine_builder);
+			_builder.target_chassis = _existing;
+
+			array_copy(_builder.slots, 0, _existing.slots, 0, 4);
+			array_copy(_builder.original_slots, 0, _existing.slots, 0, 4);
+
+			// Clear out the live parts & pause the chassis while editing
+			with (_existing) event_user(1);
 		} else {
-		    // NEW BUILD MODE: Spawn a fresh builder as normal
-		    instance_create_layer(_build_x, _build_y, "Instances", o_machine_builder).face = face;
+			// NEW BUILD MODE: Spawn a fresh builder as normal
+			instance_create_layer(_build_x, _build_y, "Instances", o_machine_builder).face = face;
 		}
-		
-				
-				
 	}
 	
 	#endregion

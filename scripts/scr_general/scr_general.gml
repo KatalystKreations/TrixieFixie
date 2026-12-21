@@ -209,6 +209,8 @@ function room_is(_room) {
  *  Places everything back at it's spawnpoint.
  */
 function restart(){
+	global.player_scraps = global.player_scraps_at_room_start;
+
     with all
 	{
     x = xstart;

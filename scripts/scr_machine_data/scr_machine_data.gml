@@ -26,6 +26,22 @@ function get_part_cost(_part) {
     }
 }
 
+function get_chassis_cost() {
+    return 5;
+}
+
+function get_machine_build_cost(_slots, _original_slots, _is_new_machine) {
+    var _cost = _is_new_machine ? get_chassis_cost() : 0;
+
+    for (var i = 0; i < array_length(_slots); i++) {
+        if (_slots[i] != PART.NONE && (_is_new_machine || _slots[i] != _original_slots[i])) {
+            _cost += get_part_cost(_slots[i]);
+        }
+    }
+
+    return _cost;
+}
+
 function get_part_name(_part) {
     switch (_part) {
         case PART.SPRING: return "Spring";

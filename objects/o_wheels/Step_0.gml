@@ -31,7 +31,7 @@ switch (socket_index) {
     case SOCKET.Top:
         if (place_meeting(x, y - 2, collision)) {
             parent_chassis.xspd = move_spd * drive_dir;
-            parent_chassis.yspd = 0;
+            parent_chassis.yspd -= parent_chassis.grav;
         } else {
             // Wheels are facing the sky on the ground—apply gravity, no horizontal drive
             parent_chassis.xspd = 0;

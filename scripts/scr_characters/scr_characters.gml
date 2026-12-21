@@ -5,6 +5,8 @@
 /// @desc Move instance to the closest free spot around its current position.
 /// @param collision_obj  The object to collide against.
 /// @param max_radius     How far to search (default 32 pixels).
+/// @param move_x 			Prioritize X
+/// @param move_x 			Prioritize Y
 function clip_to_free(collision_obj, max_radius = 32, move_x = 0, move_y = 0)
 {
     // If already free, nothing to do
