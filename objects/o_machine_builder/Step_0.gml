@@ -23,14 +23,25 @@ if (keyboard_check_pressed(vk_shift)) {
 
 // 4. Confirm & Spawn Final Machine (e.g., Enter)
 if (keyboard_check_pressed(vk_space)) {
-    var _machine = instance_create_layer(x, y, layer, o_machine_chassis);
-    _machine.slots = slots; // Pass the built configuration to the real machine
+   var _machine = noone;
+    
+    if (instance_exists(target_chassis)) {
+        // Reuse the existing chassis
+        _machine = target_chassis;
+        _machine.is_editing = false;
+    } else {
+        // Create a brand-new chassis
+        _machine = instance_create_layer(x, y, layer, o_machine_chassis);
+    }
+    
+    // Apply updated layout and spawn the new parts
+    array_copy(_machine.slots, 0, slots, 0, 4);
     _machine.socket_offsets = socket_offsets;
     _machine.socket_angles = socket_angles;
-	_machine.face = face;
-    
-    // Trigger part spawning inside the new chassis
+    _machine.face = face;
+	
+	// Spawn the parts on the machine
     with (_machine) event_user(0);
     
-    instance_destroy(); // Remove ghost builder
+    instance_destroy(); // Close builder
 }

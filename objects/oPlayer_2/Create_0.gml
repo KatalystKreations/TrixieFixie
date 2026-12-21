@@ -136,6 +136,9 @@ curve_create()
 //State Free
 stateFree = function()
 {
+	is_sliding = false;
+	slideTimer = 0;
+
 	
 #region //X Movement 
 	//timers

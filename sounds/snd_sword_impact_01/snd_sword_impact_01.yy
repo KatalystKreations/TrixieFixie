@@ -15,7 +15,7 @@
   "name":"snd_sword_impact_01",
   "parent":{
     "name":"swordHit",
-    "path":"folders/Sounds/Player/Sword/swordHit.yy",
+    "path":"folders/Sounds/SFX/Player/Sword/swordHit.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

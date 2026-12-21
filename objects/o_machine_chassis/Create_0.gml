@@ -3,13 +3,17 @@ spawned_parts = [noone, noone, noone, noone];
 socket_offsets = [];
 socket_angles = [];
 
+is_editing = false;
+
 moveDir = 0
 face = 1;
 xspd = 0;
 yspd = 0;
 
-getCollisionVars()
+col_tiles = layer_tilemap_get_id("MainTiles");
+getCollisionVars([oWall, col_tiles, o_machine_chassis])
 getGravVars()
+
 hp = 10
 	hit = false;
 	hit_flash = false;

@@ -12,7 +12,8 @@ if disabled exit;
 //Start on first frame
 check_sprite();
 
-//died
+
+// Death
 if (hp <= 0){
 	effect_create_layer("FX", ef_explosion, x, y, .5, -1)
 	effect_create_layer("FX", ef_firework, x, y, .5, -1)

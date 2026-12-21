@@ -9,12 +9,14 @@ if (!active) {
 			var nearArry = []
 			var enemyCap = 6;
 			with (oEnemy_par) {
-				if (distance_to_object(other) < aBLOCK * 5){
+				if (distance_to_object(other) <= (5*aBLOCK) ) {
 					array_push(nearArry, self);
 				}
 			}
 			if (array_length(nearArry) < enemyCap)
-			instance_create_layer(x, y, "Enemies", enemy)
+			instance_create_layer(x, y, "Enemies", enemy, {
+				scraps_amount: 0
+			})
 			enemy = noone;
 		}
 	}

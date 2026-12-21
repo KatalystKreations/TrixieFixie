@@ -4,8 +4,9 @@ if (cooldown > 0) cooldown--;
 squishCurvex.step()
 squishCurvey.step()
 
+launch_angle = image_angle+90;      // 90 = straight up, 45 = up-right, 135 = up-left
+
 if (place_meeting(x,y-1,oPlayer_par)) {
-	launch_angle = image_angle+90;      // 90 = straight up, 45 = up-right, 135 = up-left
 	squishCurvex.start(anim_squish, 20)
 	squishCurvey.start(anim_squish, 20, 1, 1)
 }

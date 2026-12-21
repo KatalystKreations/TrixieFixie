@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"Level_Run",
   "parent":{
-    "name":"Background Music",
-    "path":"folders/Sounds/Background Music.yy",
+    "name":"Levels Music",
+    "path":"folders/Sounds/Music/Levels Music.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

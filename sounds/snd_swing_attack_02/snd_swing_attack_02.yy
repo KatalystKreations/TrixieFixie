@@ -15,7 +15,7 @@
   "name":"snd_swing_attack_02",
   "parent":{
     "name":"swordSwing",
-    "path":"folders/Sounds/Player/Sword/swordSwing.yy",
+    "path":"folders/Sounds/SFX/Player/Sword/swordSwing.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

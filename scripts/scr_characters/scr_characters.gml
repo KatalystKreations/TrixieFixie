@@ -5,50 +5,41 @@
 /// @desc Move instance to the closest free spot around its current position.
 /// @param collision_obj  The object to collide against.
 /// @param max_radius     How far to search (default 32 pixels).
-function clip_to_free(collision_obj, max_radius = 32)
+function clip_to_free(collision_obj, max_radius = 32, move_x = 0, move_y = 0)
 {
     // If already free, nothing to do
     if (!place_meeting(x, y, collision_obj)) return;
 
+    var dirs;
+    if (abs(move_x) >= abs(move_y)) {
+        dirs = (move_x >= 0) ? [180, 0, 90, 270] : [0, 180, 270, 90];
+    } else {
+        dirs = (move_y >= 0) ? [90, 270, 180, 0] : [270, 90, 0, 180];
+    }
+
+    var step_size = 0.25;
+    var best_dist = max_radius + step_size;
     var best_x = x;
     var best_y = y;
-    var best_dist = 1*power(10, 4);
 
-    // Search outward in rings
-    for (var r = 1; r <= max_radius; r++)
-    {
-        // Check 8 directions around the instance
-        var dirs = [
-            0, 45, 90, 135,
-            180, 225, 270, 315
-        ];
+    for (var i = 0; i < array_length(dirs); i++) {
+        for (var dist = step_size; dist <= max_radius && dist < best_dist; dist += step_size) {
+            var tx = x + lengthdir_x(dist, dirs[i]);
+            var ty = y + lengthdir_y(dist, dirs[i]);
 
-        for (var i = 0; i < array_length(dirs); i++)
-        {
-            var dir = dirs[i];
-            var tx = x + lengthdir_x(r, dir);
-            var ty = y + lengthdir_y(r, dir);
-
-            if (!place_meeting(tx, ty, collision_obj))
-            {
-                var d = point_distance(x, y, tx, ty);
-                if (d < best_dist)
-                {
-                    best_dist = d;
-                    best_x = tx;
-                    best_y = ty;
-                }
+            if (!place_meeting(tx, ty, collision_obj)) {
+                best_dist = dist;
+                best_x = tx;
+                best_y = ty;
+                break;
             }
         }
+    }
 
-        // If we found a free spot at this radius, stop early
-        if (best_dist < 1*power(10, 4)) break;
-		
-	}
-	
-    // Move to the closest free spot
-    x = best_x;
-    y = best_y;
+    if (best_dist <= max_radius) {
+        x = best_x;
+        y = best_y;
+    }
 }
 
 
@@ -85,6 +76,9 @@ function getCollisionVars(_col_arr = [oWall, layer_tilemap_get_id("MainTiles")])
 /// @param {function} [yFunc]= -1 What happens on y collision? (one time)
 /// @param {function} [gFunc]= -1 What happens on ground collision? (repeats)
 function getCollisions(_ground = true, _x = true, _y = true, xFunc = function(){}, yFunc = function(){}, gFunc = function(){} ){
+	var _move_x = xspd;
+	var _move_y = yspd;
+	var _max_collision_steps = 256;
 
 	if (_ground) {
 		onGround 	= place_meeting( x, y + 1, collision );
@@ -102,7 +96,15 @@ function getCollisions(_ground = true, _x = true, _y = true, xFunc = function(){
 			// Check for up slopes
 			if (!place_meeting(x + xspd, y - (1 + abs(xspd)), collision) /*&& !downKey*/) { 
 				//Move up by small amount if moving on slope
-				while place_meeting(x + xspd, y, collision) { y -= _subPixel; }
+				var _up_steps = 0;
+				while place_meeting(x + xspd, y, collision) && _up_steps < _max_collision_steps {
+					y -= _subPixel;
+					_up_steps++;
+				}
+				if (place_meeting(x + xspd, y, collision) && xspd != 0) {
+					xspd = 0;
+					if is_callable(xFunc) xFunc();
+				}
 			}
 			// If no up slope, check for ceiling slopes 
 			else
@@ -110,14 +112,26 @@ function getCollisions(_ground = true, _x = true, _y = true, xFunc = function(){
 				//Ceiling slopes
 				if (!place_meeting(x + xspd, y + abs(xspd)+1, collision))
 				{
-					while place_meeting(x+xspd, y, collision) {y += _subPixel}
+					var _down_steps = 0;
+					while place_meeting(x + xspd, y, collision) && _down_steps < _max_collision_steps {
+						y += _subPixel;
+						_down_steps++;
+					}
+					if (place_meeting(x + xspd, y, collision) && xspd != 0) {
+						xspd = 0;
+						if is_callable(xFunc) xFunc();
+					}
 				}
 				//normal collison
 				else
 				{
 					//Check for tiny gaps between walls and player
 					var _pixelCheck = _subPixel * sign(xspd);
-					while !place_meeting(x + _pixelCheck, y, collision) { x += _pixelCheck; }
+					var _x_steps = 0;
+					while !place_meeting(x + _pixelCheck, y, collision) && _x_steps < _max_collision_steps {
+						x += _pixelCheck;
+						_x_steps++;
+					}
 					
 					//"Collide"
 					if (xspd != 0) {
@@ -131,7 +145,11 @@ function getCollisions(_ground = true, _x = true, _y = true, xFunc = function(){
 		if  (yspd >= 0 && !place_meeting( x + xspd, y + 1, collision ) && place_meeting( x + xspd, y + abs(xspd)+1, collision ))
 		{
 			//precisely move down slope
-			while !place_meeting(x + xspd, y + _subPixel, collision) {y += _subPixel;}
+			var _slope_steps = 0;
+			while !place_meeting(x + xspd, y + _subPixel, collision) && _slope_steps < _max_collision_steps {
+				y += _subPixel;
+				_slope_steps++;
+			}
 		}
 	}
 	#endregion
@@ -144,7 +162,11 @@ function getCollisions(_ground = true, _x = true, _y = true, xFunc = function(){
 			
 			//Check for tiny gaps between walls and player
 			var _pixelCheck = _subPixel * sign(yspd);
-			while ( !place_meeting( x, y + _pixelCheck, collision ) ) { y += _pixelCheck; }
+			var _y_steps = 0;
+			while (!place_meeting(x, y + _pixelCheck, collision) && _y_steps < _max_collision_steps) {
+				y += _pixelCheck;
+				_y_steps++;
+			}
 			//Bonk code
 				if yspd < 0 {jumpTimer = 0;}
 			//Set speed to 0 to collide
@@ -160,7 +182,7 @@ function getCollisions(_ground = true, _x = true, _y = true, xFunc = function(){
 	}
 	#endregion
 	
-	clip_to_free(collision)
+	clip_to_free(collision, 32, _move_x, _move_y)
 }
 
 

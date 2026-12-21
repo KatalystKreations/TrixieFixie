@@ -11,8 +11,7 @@
 	maxGravSpd = 10;
 
 // Collisions
-	fake_layer = layer_tilemap_get_id("Tiles_Fake");
-	col_layer = layer_tilemap_get_id("Tiles_Ground");
+	col_layer = layer_tilemap_get_id("MainTiles");
 	collision = [oWall, col_layer];
 	onGround = place_meeting( x, y+1, collision);
 	ground = instance_place(x, y+1, collision[0]);

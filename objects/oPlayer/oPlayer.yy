@@ -12,7 +12,9 @@
   ],
   "managed":true,
   "name":"oPlayer",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oPlayer_par","path":"objects/oPlayer_par/oPlayer_par.yy",},"propertyId":{"name":"damage","path":"objects/oPlayer_par/oPlayer_par.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"8.0",},
+  ],
   "parent":{
     "name":"Players",
     "path":"folders/Objects/ENTITES/Players.yy",

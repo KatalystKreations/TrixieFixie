@@ -15,4 +15,10 @@ socket_angles = [0, 270, 180, 90]
 active_socket = SOCKET.Top;
 selected_part = PART.SPRING; // Current part ready to attach
 
+target_chassis = noone; // Holds the chassis ID if editing an existing machine
+
+
 face = 1
+
+
+

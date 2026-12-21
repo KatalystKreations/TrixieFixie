@@ -1,3 +1,7 @@
+
+
+if (is_editing) exit; // Pause movement
+
 getGrav()
 getCollisions()
 decelerate(0.6)
@@ -21,6 +25,25 @@ for (var i = 0; i < 4; i++) {
 }
 
 
+
+#region Getting Hit 
+
+if (hit)
+{
+	hit = false;
+	hit_flashTimer = hit_flashTime
+}
+if (hit_flashTimer)
+{
+	hit_flashTimer--
+	hit_flash = true
+}else 
+{
+	hit_flash = false;
+}
+
 if (hp <= 0 ) {
 	break_apart() // Break Apart
 }
+#endregion
+
