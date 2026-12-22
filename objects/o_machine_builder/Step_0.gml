@@ -1,18 +1,28 @@
 // 1. Select Socket with Directional Inputs
 getControls()
-if (keyboard_check_pressed(up))    active_socket = SOCKET.Top;
-if (keyboard_check_pressed(right)) active_socket = SOCKET.Right;
-if (keyboard_check_pressed(down))  active_socket = SOCKET.Bottom;
-if (keyboard_check_pressed(left))  active_socket = SOCKET.Left;
+getGPcontrols()
+if (upKey and not ltBtn)    active_socket = SOCKET.Top;
+if (rightKey) active_socket = SOCKET.Right;
+if (downKey)  active_socket = SOCKET.Bottom;
+if (leftKey)  active_socket = SOCKET.Left;
 
-// 2. Cycle Available Parts (e.g., Q / E keys)
-if (keyboard_check_pressed(ord("F"))) {
+
+
+
+// 2a. Cycle Available Parts (Right)
+if (keyboard_check_pressed(ord("F")) || rbBtn_pressed) {
     selected_part = (selected_part + 1) mod PART.COUNT;
+    if (selected_part == PART.NONE) selected_part = PART.SPRING;
+}
+// 2b. Cycle Available Parts (Left)
+if ( lbBtn_pressed) {
+    selected_part--
+	if (selected_part <= PART.NONE ) selected_part = PART.COUNT-1; // loop back to end
     if (selected_part == PART.NONE) selected_part = PART.SPRING;
 }
 
 // 3. Attach / Remove Part in Active Socket (e.g., Spacebar)
-if (keyboard_check_pressed(vk_shift)) {
+if (keyboard_check_pressed(vk_shift) || ltBtn_pressed) {
     // Toggle off if pressing on the same part, otherwise assign new part
     if (slots[active_socket] == selected_part) {
         slots[active_socket] = PART.NONE;
@@ -22,7 +32,7 @@ if (keyboard_check_pressed(vk_shift)) {
 }
 
 // 4. Confirm & Spawn Final Machine (e.g., Enter)
-if (keyboard_check_pressed(vk_space)) {
+if (keyboard_check_pressed(vk_space) || rtBtn_pressed) {
     var _is_new_machine = !instance_exists(target_chassis);
     var _build_cost = get_machine_build_cost(slots, original_slots, _is_new_machine);
 
@@ -49,4 +59,19 @@ if (keyboard_check_pressed(vk_space)) {
         global.player_scraps -= _build_cost;
     }
 	instance_destroy(); // Close builder
+}
+
+// Destroy Machine instantly and return scraps
+if (mouse_check_button_pressed(mb_left) || aBtnPressed || bBtn) {
+    if (instance_exists(target_chassis)) {
+        target_chassis.is_editing = false;
+
+        spawn(oScrapBurst, x, y, depth, {
+            scraps_to_burst: original_scrap_value
+        });
+
+        instance_destroy(target_chassis);
+    }
+
+    instance_destroy(); // Close builder
 }

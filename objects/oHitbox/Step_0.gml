@@ -12,6 +12,7 @@ if (object_is_ancestor(owner.object_index, oPlayer_par)) {
 				yspd = jspd*1.35;
 			}
 		}
+		hitStop(hit_stop_frames)
 		instance_destroy()
 	}
 }

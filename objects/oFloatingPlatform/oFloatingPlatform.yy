@@ -54,5 +54,8 @@
     "name":"sRobot_Trolly_Idle",
     "path":"sprites/sRobot_Trolly_Idle/sRobot_Trolly_Idle.yy",
   },
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

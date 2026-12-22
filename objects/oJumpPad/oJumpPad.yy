@@ -40,5 +40,8 @@
     "path":"sprites/sJumpPad_3d_temp/sJumpPad_3d_temp.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

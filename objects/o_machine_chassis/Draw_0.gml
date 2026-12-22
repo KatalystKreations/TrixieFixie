@@ -11,3 +11,8 @@
 	draw_self()
 	shader_reset();
 	sha_add = 1
+
+
+if yspd > maxGravSpd/2 {
+	draw_line_colour(bbox_left, bbox_bottom, bbox_right, bbox_bottom, c_red, c_fuchsia)
+}

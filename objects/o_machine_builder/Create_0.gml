@@ -1,6 +1,7 @@
 // 4 directional slots holding the assigned PART enum
 slots = [PART.NONE, PART.NONE, PART.NONE, PART.NONE];
 original_slots = [PART.NONE, PART.NONE, PART.NONE, PART.NONE];
+original_scrap_value = 0;
 
 // Pixel offsets from the chassis center for [TOP, RIGHT, BOTTOM, LEFT]
 socket_offsets = [

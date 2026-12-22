@@ -95,6 +95,8 @@ curve_step()
 
 // Exit if Paused
 if gamestate_is(GAMESTATE.PAUSED) exit;
+if getHitStop() exit;
+	
 
 //two player - toggle
 if ( keyboard_check_pressed(vk_numpad5) || gamepad_button_check_pressed(_player_id+1,gp_start)){

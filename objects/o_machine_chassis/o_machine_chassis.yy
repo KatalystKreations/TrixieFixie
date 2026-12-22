@@ -13,8 +13,8 @@
   "name":"o_machine_chassis",
   "overriddenProperties":[],
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Machine Objects",
+    "path":"folders/Machine Building/Machine Objects.yy",
   },
   "parentObjectId":{
     "name":"o_Scrappable_Object",
@@ -42,5 +42,8 @@
     "path":"sprites/spr_chassis/spr_chassis.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

@@ -41,5 +41,8 @@
     "path":"sprites/sRobot_Plane/sRobot_Plane.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

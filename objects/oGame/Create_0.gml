@@ -16,7 +16,7 @@ global.player2_joined = false
 
 global.font_secondary_bigger = fPixel_Big
 
-
+global.metal_objects = tag_get_asset_ids("metal", asset_object);
 
 hp_max = 100
 hp = hp_max

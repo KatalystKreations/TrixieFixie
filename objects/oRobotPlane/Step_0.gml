@@ -1,5 +1,7 @@
 // Inherit the parent event
 event_inherited();
+if getHitStop() exit;
+	
 
 xspd = image_xscale * moveSpd
 

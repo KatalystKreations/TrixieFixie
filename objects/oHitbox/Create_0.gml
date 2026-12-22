@@ -7,6 +7,6 @@ knockup = true;
 
 target = all;
 did_hit = false;
-
+hit_stop_frames = 0
 
 hit_list = ds_list_create();

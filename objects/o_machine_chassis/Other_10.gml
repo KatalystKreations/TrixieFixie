@@ -8,8 +8,9 @@ for (var i = 0; i < 4; i++) {
     switch (slots[i]) {
         case PART.SPRING: _obj = oJumpPad; break;
         case PART.FAN:    _obj = oFloatingPlatform_sml;    break;
-        case PART.WHEELS: _obj = o_wheels; break;
-        case PART.SAW: 	  _obj = o_part_saw; break;
+        case PART.WHEELS: _obj = o_part_Wheels; break;
+        case PART.MAGNET: _obj = o_part_Magentic; break;
+        case PART.SAW: 	  _obj = o_part_Saw; break;
     }
     
     if (_obj != noone) {

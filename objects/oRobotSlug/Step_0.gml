@@ -1,5 +1,6 @@
 event_inherited();
 
+if getHitStop() exit;
 getGrav()
 getCollisions()
 

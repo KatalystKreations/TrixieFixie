@@ -12,7 +12,7 @@ yspd = 0;
 
 col_tiles = layer_tilemap_get_id("MainTiles");
 getCollisionVars([oWall, col_tiles, o_machine_chassis])
-getGravVars()
+getGravVars(0.35, 15)
 
 hp = 50
 	hit = false;

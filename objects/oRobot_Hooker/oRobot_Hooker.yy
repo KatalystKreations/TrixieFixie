@@ -46,5 +46,8 @@
     "name":"sRobot_Hooker_Idle",
     "path":"sprites/sRobot_Hooker_Idle/sRobot_Hooker_Idle.yy",
   },
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

@@ -10,8 +10,8 @@
   "name":"o_machine_builder",
   "overriddenProperties":[],
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Machine Objects",
+    "path":"folders/Machine Building/Machine Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,

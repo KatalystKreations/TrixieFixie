@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Machine Sprites",
+    "path":"folders/Machine Building/Machine Sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

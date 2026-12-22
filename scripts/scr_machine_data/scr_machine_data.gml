@@ -4,6 +4,7 @@ enum PART {
     SPRING,
     FAN,
     WHEELS,
+	MAGNET,
     SAW,
     COUNT
 }
@@ -21,6 +22,7 @@ function get_part_cost(_part) {
         case PART.SPRING: return 5;
         case PART.FAN:    return 5;
         case PART.WHEELS: return 10;
+        case PART.MAGNET: return 10;
         case PART.SAW: 	  return 10;
         default:          return 0;
     }
@@ -47,6 +49,7 @@ function get_part_name(_part) {
         case PART.SPRING: return "Spring";
         case PART.FAN:    return "Fan";
         case PART.WHEELS: return "Wheels";
+        case PART.MAGNET: return "MAGNET";
         case PART.SAW: 	  return "Saw";
         default:          return "None";
     }

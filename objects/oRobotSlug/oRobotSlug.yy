@@ -49,5 +49,8 @@
     "path":"sprites/sRobotSlug/sRobotSlug.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

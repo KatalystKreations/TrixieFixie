@@ -208,7 +208,7 @@ stateFree = function()
 
 	#region // Spawn chassis
 	var _btn_to_pressed 	= ord("F");
-	var _btn_pressed 		= keyboard_check_pressed(_btn_to_pressed);
+	var _btn_pressed 		= keyboard_check_pressed(_btn_to_pressed) || lbBtn_pressed;
 	if (_btn_pressed) {
 		var _build_x = x + face * 64;
 		var _build_y = y - 32;
@@ -223,6 +223,15 @@ stateFree = function()
 			// EDIT MODE: Spawn the builder directly on top of the existing chassis
 			var _builder = instance_create_layer(_existing.x, _existing.y, "Instances", o_machine_builder);
 			_builder.target_chassis = _existing;
+
+			var _original_scrap_value = _existing.scraps_amount;
+			for (var i = 0; i < array_length(_existing.spawned_parts); i++) {
+				var _part_instance = _existing.spawned_parts[i];
+				if (instance_exists(_part_instance)) {
+					_original_scrap_value += _part_instance.scraps_amount;
+				}
+			}
+			_builder.original_scrap_value = _original_scrap_value;
 
 			array_copy(_builder.slots, 0, _existing.slots, 0, 4);
 			array_copy(_builder.original_slots, 0, _existing.slots, 0, 4);
@@ -381,7 +390,7 @@ stateFree = function()
 	#endregion
 	
 	#region Combat
-			_h = noone;
+			var _h = noone;
 		if (mouse_check_button_pressed(mb_left) || rtBtn_pressed) {
 			_h = noone;
 			var
@@ -389,7 +398,8 @@ stateFree = function()
 			_y = -23.80, 
 			_xs = 2.20, 
 			_ys = 2.97, 
-			_frames = 1 
+			_frames = 1,
+			_hit_stop_frames = 1
 			
 			if (rightKey || leftKey) {
 				_x = 29.80
@@ -397,6 +407,7 @@ stateFree = function()
 				_xs = 2.60
 				_ys = 2.07
 				_frames = 5 
+				_hit_stop_frames = 0
 			}
 			if (upKey) {
 				_x = -1.20
@@ -411,6 +422,7 @@ stateFree = function()
 				_xs = 2.72 
 				_ys = -3.95 
 				_frames = 4 
+				_hit_stop_frames = 3
 			}
 			
 			
@@ -420,6 +432,11 @@ stateFree = function()
 				_frames, 
 				_xs, _ys
 			)
+			_h.hit_stop_frames = _hit_stop_frames
+			
+			
+			
+			
 			 
 		}	
 	

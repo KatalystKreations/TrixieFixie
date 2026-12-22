@@ -1,16 +1,16 @@
 {
   "$GMObject":"",
-  "%Name":"o_wheels",
+  "%Name":"o_part_Wheels",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"o_wheels",
+  "name":"o_part_Wheels",
   "overriddenProperties":[],
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Machine Parts",
+    "path":"folders/Machine Building/Machine Objects/Machine Parts.yy",
   },
   "parentObjectId":{
     "name":"o_Scrappable_Object",

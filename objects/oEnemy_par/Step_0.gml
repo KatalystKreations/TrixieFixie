@@ -29,6 +29,11 @@ if (hit_flashTimer)
 	hit_flash = false;
 }
 
+if getHitStop() exit;
+	
+
+
+
 // Died
 if (hp <= 0){
 	sprite(spr_death)

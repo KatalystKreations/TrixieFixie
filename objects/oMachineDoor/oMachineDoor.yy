@@ -42,5 +42,8 @@
     "path":"sprites/sMachineDoor/sMachineDoor.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

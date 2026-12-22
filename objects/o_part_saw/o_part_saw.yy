@@ -1,6 +1,6 @@
 {
   "$GMObject":"",
-  "%Name":"o_part_saw",
+  "%Name":"o_part_Saw",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":76,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":40,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
@@ -8,11 +8,13 @@
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"o_part_saw",
-  "overriddenProperties":[],
+  "name":"o_part_Saw",
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oMagenticObject","path":"objects/oMagenticObject/oMagenticObject.yy",},"propertyId":{"name":"mag_anchored","path":"objects/oMagenticObject/oMagenticObject.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
+  ],
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Machine Parts",
+    "path":"folders/Machine Building/Machine Objects/Machine Parts.yy",
   },
   "parentObjectId":{
     "name":"o_Scrappable_Object",
@@ -40,5 +42,8 @@
     "path":"sprites/spr_saw/spr_saw.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

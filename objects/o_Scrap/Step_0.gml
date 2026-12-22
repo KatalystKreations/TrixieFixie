@@ -25,6 +25,6 @@ with (oWall_Semi)
 			}
 	}
 }
-
-if !active
-move_towards_point(oPlayer.x, oPlayer.y-16, 6)
+	
+if !active 
+move_towards_point(oPlayer.x, oPlayer.y-16                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  , 6)

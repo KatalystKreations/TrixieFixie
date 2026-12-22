@@ -43,5 +43,8 @@
     "path":"sprites/sRobot_Dropper_WalkLoaded/sRobot_Dropper_WalkLoaded.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

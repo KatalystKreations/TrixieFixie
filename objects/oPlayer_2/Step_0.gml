@@ -72,6 +72,7 @@ curve_step()
 
 
 // Exit if Paused
+if getHitStop() exit;
 if gamestate_is(GAMESTATE.PAUSED) exit;
 
 //Gravity

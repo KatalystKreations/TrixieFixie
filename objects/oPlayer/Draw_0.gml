@@ -1,4 +1,8 @@
 
+
+//debug_draw_hitbox_frame(0, spr_chassis)
+
+
 //get hit 
 	var _col = c_white;
 	if (hp <= hp_danger_zone) _col = c_red
@@ -32,7 +36,6 @@ draw_sprite_ext(
 shader_reset();
 sha_add = 1
 
-//debug_draw_hitbox_frame()
 
 //draw_line(x, y-15, x, y-sprite_get_height(spr_idle))
 //show_debug_message(head_clear ? "Clear": "Conjested")

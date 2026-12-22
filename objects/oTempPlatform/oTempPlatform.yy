@@ -36,5 +36,8 @@
     "path":"sprites/sTempPlatform_deactive/sTempPlatform_deactive.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

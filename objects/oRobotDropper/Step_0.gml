@@ -1,6 +1,8 @@
 event_inherited();
 if disabled exit;
+if getHitStop() exit;
 	
+
 // Sprites
 	if (dropping) {
 		sprite(sRobot_Dropper_Drop);

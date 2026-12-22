@@ -40,5 +40,8 @@
     "path":"sprites/sRobot_Plane_Bomb/sRobot_Plane_Bomb.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

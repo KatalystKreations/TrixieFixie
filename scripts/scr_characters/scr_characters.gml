@@ -46,6 +46,11 @@ function clip_to_free(collision_obj, max_radius = 32, move_x = 0, move_y = 0)
 
 
 
+/**
+ * Make the variables for gravity
+ * @param {real} [_grav]=.35 
+ * @param {real} [_maxGravSpd]=10 Terminal
+ */
 function getGravVars(_grav = .35, _maxGravSpd = 10){
 	if !variable_instance_exists(id, "xspd"){
 	xspd = 0;

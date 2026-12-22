@@ -6,10 +6,13 @@
   "name":"o_Scrappable_Object",
   "overriddenProperties":[],
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Scrap",
+    "path":"folders/Machine Building/Machine Objects/Scrap.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oMagenticObject",
+    "path":"objects/oMagenticObject/oMagenticObject.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

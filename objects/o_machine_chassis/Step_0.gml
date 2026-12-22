@@ -47,3 +47,24 @@ if (hp <= 0 ) {
 }
 #endregion
 
+#region // Smashing things
+// If falling
+if yspd > maxGravSpd/2 {
+	var
+	_x = 0.0, 
+	_y = 32, 
+	_xs = 3.60, 
+	_ys = 0.40, 
+	_frames = 1 ,
+	_damage = 10
+	spawn_hitbox(
+		_x, 
+		_y, 
+		_damage, 
+		_frames, 
+		_xs, 
+		_ys
+	)
+}
+
+#endregion

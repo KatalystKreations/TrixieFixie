@@ -42,5 +42,8 @@
     "path":"sprites/sRobot_Dropper_Capsule/sRobot_Dropper_Capsule.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "metal",
+  ],
   "visible":true,
 }

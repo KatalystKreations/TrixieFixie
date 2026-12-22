@@ -1,6 +1,6 @@
 
 //run state code
-if !gamestate_is(GAMESTATE.PLAYING)	{
+if !gamestate_is(GAMESTATE.PLAYING)	|| getHitStop(){
 	speed = 0;
 }else {
 	speed = target_speed;

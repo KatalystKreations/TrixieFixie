@@ -8,8 +8,8 @@
   "name":"oScrapBurst_Random",
   "overriddenProperties":[],
   "parent":{
-    "name":"Machine Building",
-    "path":"folders/Machine Building.yy",
+    "name":"Scrap",
+    "path":"folders/Machine Building/Machine Objects/Scrap.yy",
   },
   "parentObjectId":null,
   "persistent":false,

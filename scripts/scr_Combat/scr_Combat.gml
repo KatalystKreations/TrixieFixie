@@ -1,7 +1,16 @@
 
+global.hit_stop = 0
+/// Set hit_stop to frames amount
+function hitStop(_frames) {
+	global.hit_stop = _frames
+}
+/// Returns true if hit_stop is active
+function getHitStop(){
+	return global.hit_stop > 0
+}
 
 
-function get_hp(_hp = 20) {
+function getHp(_hp = 20) {
 	hp = _hp;
 }
 

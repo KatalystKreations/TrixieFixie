@@ -1,3 +1,5 @@
+if getHitStop() exit;
+	
 //Lifetime
 if (lifetime > 0) {
 	lifetime--;
