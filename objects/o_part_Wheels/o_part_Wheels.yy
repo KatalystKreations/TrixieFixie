@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_wheels",
-    "path":"sprites/spr_wheels/spr_wheels.yy",
+    "name":"spr_part_wheels",
+    "path":"sprites/spr_part_wheels/spr_part_wheels.yy",
   },
   "spriteMaskId":null,
   "visible":true,

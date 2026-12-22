@@ -1,1 +1,1 @@
-sprite(spr_saw)
+sprite(spr_part_saw)

@@ -4,7 +4,9 @@
   "eventList":[],
   "managed":true,
   "name":"oWall",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oMagenticObject","path":"objects/oMagenticObject/oMagenticObject.yy",},"propertyId":{"name":"mag_anchored","path":"objects/oMagenticObject/oMagenticObject.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
+  ],
   "parent":{
     "name":"Ugly",
     "path":"folders/Objects/Collisions/Ugly.yy",

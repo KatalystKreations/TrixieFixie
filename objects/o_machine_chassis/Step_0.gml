@@ -4,7 +4,7 @@ if (is_editing) exit; // Pause movement
 
 getGrav()
 getCollisions()
-decelerate(0.6)
+decelerate()
 objectShake_step()
 // Apply movement (e.g., if o_part_wheels sets parent_chassis.hsp = 2)
 x += xspd;
@@ -14,7 +14,17 @@ var _player_on_top = instance_place(x, y - yspd - 1, oPlayer_par);
 if (_player_on_top != noone) {
 	_player_on_top.x += xspd
 	_player_on_top.y += yspd
+	
+	if (player_just_landed) {
+	yspd += 2
+	player_just_landed = false
 }
+}
+else {
+	player_just_landed = true
+}
+
+
 
 // Sync all attached part positions to the chassis
 for (var i = 0; i < 4; i++) {

@@ -1,5 +1,6 @@
 if (!instance_exists(parent_chassis)) exit;
 drive_dir = parent_chassis.face;
+parent_chassis.deceleration = 0.1;
 
 switch (socket_index) {
     
@@ -7,7 +8,7 @@ switch (socket_index) {
     case SOCKET.Bottom:
         // Check if wheels are touching ground (replace o_solid with your ground/wall object)
         if (place_meeting(x, y + 2, collision)) {
-            parent_chassis.xspd = move_spd * drive_dir;
+            //parent_chassis.xspd = move_spd * drive_dir;
             parent_chassis.yspd = 0;
         } else {
             // Apply gravity if in mid-air
@@ -30,12 +31,11 @@ switch (socket_index) {
     // 3. Placed on TOP: Upside-down / Ceiling drive
     case SOCKET.Top:
         if (place_meeting(x, y - 2, collision)) {
-            parent_chassis.xspd = move_spd * drive_dir;
+            //parent_chassis.xspd = move_spd * drive_dir;
             parent_chassis.yspd -= parent_chassis.grav;
         } else {
             // Wheels are facing the sky on the ground—apply gravity, no horizontal drive
             parent_chassis.xspd = 0;
-            parent_chassis.yspd += 0.3;
         }
         break;
 }

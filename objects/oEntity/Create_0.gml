@@ -12,7 +12,7 @@
 
 // Collisions
 	col_layer = layer_tilemap_get_id("MainTiles");
-	collision = [oWall, col_layer];
+	collision = [oWall, col_layer, o_machine_chassis];
 	onGround = place_meeting( x, y+1, collision);
 	ground = instance_place(x, y+1, collision[0]);
 

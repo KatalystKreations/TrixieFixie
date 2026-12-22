@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"sRobotSlug",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":31,
   "bbox_left":1,
   "bbox_right":30,
-  "bbox_top":15,
+  "bbox_top":11,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

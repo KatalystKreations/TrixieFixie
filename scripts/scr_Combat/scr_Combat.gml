@@ -276,11 +276,12 @@ function inititialize_combat_stats(_hp_max = 100){
  * @param {real} [_damage]=1 Description
  */
 function deal_damage(_target, _damage = 1, _cam_shake=true){
-	if !gamestate_is(GAMESTATE.PLAYING) exit;
+	if (!gamestate_is(GAMESTATE.PLAYING)) return false;
 	_target.hp -= _damage
 	_target.hit = true
 	
 	if (_cam_shake) camera_shake();
+	return true;
 }
 
 

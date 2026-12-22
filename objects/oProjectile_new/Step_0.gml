@@ -51,7 +51,13 @@ if (turn_along_arc) {
 */
 if friendly exit;
 var _near_inst = instance_nearest(x,y,oEntity)
-if (default_collision && active && instance_exists(_near_inst) && owner != _near_inst.id && distance_to_object(_near_inst) <= 1) {
+if (default_collision 
+	&& active 
+	&& instance_exists(_near_inst) 
+	&& owner != _near_inst.id 
+	&& distance_to_object(_near_inst) <= 1
+) 
+{
 	var _already_hit = false;
 	for (var i = 0; i < array_length(hit_entities); i++) {
 		if (hit_entities[i] == _near_inst.id) {
@@ -61,18 +67,19 @@ if (default_collision && active && instance_exists(_near_inst) && owner != _near
 	}
 
 	if (!_already_hit) {
-		deal_damage(_near_inst, damage, damage_cam_shake);
-		apply_knockback(owner, _near_inst, knockback, true);
-		array_push(hit_entities, _near_inst.id);
+		if (deal_damage(_near_inst, damage, damage_cam_shake)) {
+			apply_knockback(owner, _near_inst, knockback, true);
+			array_push(hit_entities, _near_inst.id);
 
-		if (break_effects) {
-			effect_create_layer("FX", on_hit_particle, x, y, .5, break_col);
-		}
+			if (break_effects) {
+				effect_create_layer("FX", on_hit_particle, x, y, .5, break_col);
+			}
 
-		if (destroy_on_hit) {
-			effect_create_layer("FX", on_hit_particle, x, y, .5, break_col);
-			hit_func();
-			instance_destroy();
+			if (destroy_on_hit) {
+				effect_create_layer("FX", on_hit_particle, x, y, .5, break_col);
+				hit_func();
+				instance_destroy();
+			}
 		}
 	}
 }

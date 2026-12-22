@@ -48,7 +48,10 @@
     "name":"sRobotSlug",
     "path":"sprites/sRobotSlug/sRobotSlug.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"sRobotSlug",
+    "path":"sprites/sRobotSlug/sRobotSlug.yy",
+  },
   "tags":[
     "metal",
   ],

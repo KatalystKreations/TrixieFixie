@@ -30,7 +30,7 @@
   ],
   "name":"sRobot_Dropper_Capsule",
   "nineSlice":null,
-  "origin":9,
+  "origin":7,
   "parent":{
     "name":"sRobot_Dropper",
     "path":"folders/Sprites/ENITITIES/Enemies/sRobot_Dropper.yy",
@@ -104,7 +104,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":24,
-    "yorigin":42,
+    "yorigin":48,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

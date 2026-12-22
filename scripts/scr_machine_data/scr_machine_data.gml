@@ -6,6 +6,7 @@ enum PART {
     WHEELS,
 	MAGNET,
     SAW,
+    THRUSTER,
     COUNT
 }
 
@@ -21,9 +22,10 @@ function get_part_cost(_part) {
     switch (_part) {
         case PART.SPRING: return 5;
         case PART.FAN:    return 5;
-        case PART.WHEELS: return 10;
+        case PART.WHEELS: return 5;
         case PART.MAGNET: return 10;
         case PART.SAW: 	  return 10;
+        case PART.THRUSTER:	  return 15;
         default:          return 0;
     }
 }

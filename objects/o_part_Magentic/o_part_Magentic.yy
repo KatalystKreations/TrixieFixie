@@ -42,8 +42,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_magnet_part",
-    "path":"sprites/spr_magnet_part/spr_magnet_part.yy",
+    "name":"spr_part_magnet",
+    "path":"sprites/spr_part_magnet/spr_part_magnet.yy",
   },
   "spriteMaskId":null,
   "visible":true,

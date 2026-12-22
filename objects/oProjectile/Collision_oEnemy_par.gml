@@ -5,10 +5,11 @@ if !active exit;
 with (other) {
 	if (ds_list_find_index(other.hit_list, id) == -1) {
     // Not hit yet — deal damage
-	apply_knockback(other, self, other.knockback)
-	deal_damage(self, other.damage)
-    ds_list_add(other.hit_list, id);
-		attacker = other.owner
+		if (deal_damage(self, other.damage)) {
+			apply_knockback(other, self, other.knockback)
+			ds_list_add(other.hit_list, id);
+			attacker = other.owner
+		}
 }
 }
 //Destroy after hit

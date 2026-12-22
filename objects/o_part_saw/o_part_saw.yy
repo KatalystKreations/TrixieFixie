@@ -38,8 +38,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_saw",
-    "path":"sprites/spr_saw/spr_saw.yy",
+    "name":"spr_part_saw",
+    "path":"sprites/spr_part_saw/spr_part_saw.yy",
   },
   "spriteMaskId":null,
   "tags":[

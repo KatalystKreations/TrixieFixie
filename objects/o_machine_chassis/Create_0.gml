@@ -9,10 +9,14 @@ moveDir = 0
 face = 1;
 xspd = 0;
 yspd = 0;
+decelerationStart = 0.6
+deceleration = 0.6
+
 
 col_tiles = layer_tilemap_get_id("MainTiles");
 getCollisionVars([oWall, col_tiles, o_machine_chassis])
 getGravVars(0.35, 15)
+player_just_landed = true;
 
 hp = 50
 	hit = false;

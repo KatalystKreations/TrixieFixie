@@ -11,6 +11,7 @@ for (var i = 0; i < 4; i++) {
         case PART.WHEELS: _obj = o_part_Wheels; break;
         case PART.MAGNET: _obj = o_part_Magentic; break;
         case PART.SAW: 	  _obj = o_part_Saw; break;
+        case PART.THRUSTER:	  _obj = o_part_Thruster; break;
     }
     
     if (_obj != noone) {

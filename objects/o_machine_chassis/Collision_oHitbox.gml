@@ -13,7 +13,7 @@ if (other.owner != id /*
 	// If not found on hit_list (if not hit yet)
 	if (ds_list_find_index(hit_list, other.id) == -1) {
     // Deal damage to self (enemy)
-	deal_damage(other, damage, false)
+	if (deal_damage(other, damage, false)) {
 	objectShake(10, 10);
 	did_hit = true;
 		
@@ -46,6 +46,7 @@ if (other.owner != id /*
 	}
 	// Add to already hit list
     ds_list_add(hit_list, other.id);
+	}
 	}
 }
     //instance_destroy(other); // optional: destroy after hit
